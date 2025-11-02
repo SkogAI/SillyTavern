@@ -75,6 +75,9 @@ import { groups, openGroupChat, selected_group, unshallowGroupMembers } from './
 import { addLocaleData, getCurrentLocale, t, translate } from './i18n.js';
 import { hideLoader, showLoader } from './loader.js';
 import { MacrosParser } from './macros.js';
+import { MacroEngine } from './macros/MacroEngine.js';
+import { MacroLexer } from './macros/MacroLexer.js';
+import { MacroParser } from './macros/MacroParser.js';
 import { getChatCompletionModel, oai_settings } from './openai.js';
 import { callGenericPopup, Popup, POPUP_RESULT, POPUP_TYPE } from './popup.js';
 import { power_user, registerDebugFunction } from './power-user.js';
@@ -212,17 +215,12 @@ export function getContext() {
         humanizedDateTime,
         updateMessageBlock,
         appendMediaToMessage,
-        ensureMessageMediaIsArray,
-        getMediaDisplay,
-        getMediaIndex,
-        swipe: {
-            left: swipe_left,
-            right: swipe_right,
-            show: showSwipeButtons,
-            hide: hideSwipeButtons,
-            refresh: refreshSwipeButtons,
-            isAllowed: () => isSwipingAllowed,
+        macros: {
+            MacroLexer,
+            MacroParser,
+            MacroEngine,
         },
+        swipe: { left: swipe_left, right: swipe_right },
         variables: {
             local: {
                 get: getLocalVariable,
